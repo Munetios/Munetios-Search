@@ -1566,6 +1566,7 @@
         </div>
       </header>
 
+      <div id="christmasCountdown" class="liquid-surface" role="status" aria-live="polite"></div>
       <section class="game-shell" id="gameShell">
         <canvas id="gameCanvas"></canvas>
 
@@ -5984,7 +5985,7 @@
             drawGift(doorX - 20, doorY + 35, 11, "#e32642");
             drawGift(doorX + 19, doorY + 52, 13, "#b81f38");
           } else {
-            ctx.fillStyle = "#ffffff"; ctx.font = '500 15px "Munetios UI v4 Font", sans-serif';
+            ctx.fillStyle = "#ffffff"; ctx.font = '400 18px "Munetios UI v4 Font", sans-serif';
             ctx.textAlign = "center"; ctx.fillText("✓", doorX, doorY + 40);
           }
           ctx.restore();
@@ -6165,7 +6166,7 @@
           ctx.fillStyle = "white";
 
           ctx.fillRect(-17,-32,34,6); ctx.beginPath();ctx.arc(0,-49,5,0,Math.PI*2);ctx.fill();
-          ctx.font = '400 17px "Munetios UI v4 Font", sans-serif';
+          ctx.font = '400 18px "Munetios UI v4 Font", sans-serif';
 
           ctx.textAlign = "center";
 
@@ -7004,5 +7005,61 @@
         <icon>check</icon>
       </button>
     </div>
-  </body>
+  <style id="munetios-readable-typography">
+html {font-size:18px;}
+html body, html body :where(*):not(:where(icon,svg,svg *,canvas,i.material-icons,.material-icons,.material-symbols-rounded,.material-symbols-outlined,.material-symbols-sharp,[class*="material-symbols"],[class*="material-icons"])) {font-weight:400 !important;}
+html body :is(h1,h2,h3,h4,h5,h6,[role="heading"]),html body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) :where(span,a,small,strong,b,em) {font-weight:300 !important;}
+</style>
+<script id="munetios-minimum-text-size">
+(() => {
+  const excluded='icon,svg,canvas,.material-icons,.material-symbols-rounded,.material-symbols-outlined,.material-symbols-sharp,[class*="material-symbols"],[class*="material-icons"],script,style,link,meta,template';
+  const fixed=new Set();
+  let pending=false;
+  function apply(){
+    pending=false;
+    for(const el of fixed){if(el.isConnected&&el.style.getPropertyValue("font-size")==="18px"&&el.style.getPropertyPriority("font-size")==="important"){const old=el.__munetiosOriginalSize;if(old?.value)el.style.setProperty("font-size",old.value,old.priority);else el.style.removeProperty("font-size");}delete el.__munetiosOriginalSize;}fixed.clear();
+    const nodes=[document.body,...document.body.querySelectorAll("*")];
+    for(const el of nodes){
+      if(!(el instanceof HTMLElement)||el.closest(excluded))continue;
+      if(!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent.trim())&&!el.matches("input,textarea,select,button"))continue;
+      const style=getComputedStyle(el);
+      if(/Material (Symbols|Icons)|Font Awesome/i.test(style.fontFamily))continue;
+      if(parseFloat(style.fontSize)<18){
+        el.__munetiosOriginalSize={value:el.style.getPropertyValue("font-size"),priority:el.style.getPropertyPriority("font-size")};
+        el.style.setProperty("font-size","18px","important");fixed.add(el);
+      }
+    }
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
+  function init(){schedule();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","hidden"]});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-theme"]});window.addEventListener("resize",schedule);document.fonts?.ready.then(schedule);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script><style id="christmas-readable-layout">
+#christmasCountdown { margin:0; padding:8px 14px; text-align:center; color:white; background:rgba(227,38,66,.16); border-radius:16px; flex:0 0 auto; font-size:18px; }
+.screen {overflow-y:auto; align-items:safe center;}
+.game-modal {max-height:100%; overflow-y:auto;}
+.hud-card {min-height:48px;}
+.hud-label {letter-spacing:0;}
+.setting-row {flex-wrap:wrap;}
+@media(max-width:720px){.brand-copy h1{white-space:normal;line-height:1.1}.topbar{flex-wrap:wrap}.top-actions{margin-left:auto}.screen{padding:12px}.game-modal{padding:16px}.hud{gap:4px}.hud-card{min-height:38px}.hud-label{display:none}.game-shell{min-height:240px}}
+</style><script id="christmas-countdown-script">
+(() => {
+  const el=document.getElementById("christmasCountdown");
+  const messages={en:n=>n===0?"Merry Christmas!":n<0?"Merry Christmas! Christmas Day has passed.":n===1?"1 more day until Christmas!":n+" more days until Christmas!",es:n=>n===0?"¡Feliz Navidad!":n<0?"¡Feliz Navidad!":n===1?"¡Falta 1 día para Navidad!":"¡Faltan "+n+" días para Navidad!",pt:n=>n<=0?"Feliz Natal!":n===1?"Falta 1 dia para o Natal!":"Faltam "+n+" dias para o Natal!",fr:n=>n<=0?"Joyeux Noël !":n===1?"Plus qu’un jour avant Noël !":"Plus que "+n+" jours avant Noël !",de:n=>n<=0?"Frohe Weihnachten!":n===1?"Noch 1 Tag bis Weihnachten!":"Noch "+n+" Tage bis Weihnachten!"};
+  let timer;
+  function refresh(){
+    clearTimeout(timer);
+    const now=new Date();
+    const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+    const target=Date.UTC(now.getFullYear(),11,25);
+    const days=(target-today)/86400000;
+    const lang=(document.documentElement.lang||"en").split("-")[0];
+    const label=(messages[lang]||messages.en)(days);
+    if(el.textContent!==label)el.textContent=label;
+    timer=setTimeout(refresh,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+100);
+  }
+  refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});window.addEventListener("focus",refresh);new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+</script>
+</body>
 </html>
