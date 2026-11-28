@@ -31689,5 +31689,35 @@ html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #ff
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>queueMicrotask(init),{once:true});else init();
 })();
 </script>
+<style id="munetios-readable-typography">
+html {font-size:18px;}
+html body, html body :where(*):not(:where(icon,svg,svg *,canvas,i.material-icons,.material-icons,.material-symbols-rounded,.material-symbols-outlined,.material-symbols-sharp,[class*="material-symbols"],[class*="material-icons"])) {font-weight:400 !important;}
+html body :is(h1,h2,h3,h4,h5,h6,[role="heading"]),html body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) :where(span,a,small,strong,b,em) {font-weight:300 !important;}
+</style>
+<script id="munetios-minimum-text-size">
+(() => {
+  const excluded='icon,svg,canvas,.material-icons,.material-symbols-rounded,.material-symbols-outlined,.material-symbols-sharp,[class*="material-symbols"],[class*="material-icons"],script,style,link,meta,template';
+  const fixed=new Set();
+  let pending=false;
+  function apply(){
+    pending=false;
+    for(const el of fixed){if(el.isConnected&&el.style.getPropertyValue("font-size")==="18px"&&el.style.getPropertyPriority("font-size")==="important"){const old=el.__munetiosOriginalSize;if(old?.value)el.style.setProperty("font-size",old.value,old.priority);else el.style.removeProperty("font-size");}delete el.__munetiosOriginalSize;}fixed.clear();
+    const nodes=[document.body,...document.body.querySelectorAll("*")];
+    for(const el of nodes){
+      if(!(el instanceof HTMLElement)||el.closest(excluded))continue;
+      if(!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent.trim())&&!el.matches("input,textarea,select,button"))continue;
+      const style=getComputedStyle(el);
+      if(/Material (Symbols|Icons)|Font Awesome/i.test(style.fontFamily))continue;
+      if(parseFloat(style.fontSize)<18){
+        el.__munetiosOriginalSize={value:el.style.getPropertyValue("font-size"),priority:el.style.getPropertyPriority("font-size")};
+        el.style.setProperty("font-size","18px","important");fixed.add(el);
+      }
+    }
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
+  function init(){schedule();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","hidden"]});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-theme"]});window.addEventListener("resize",schedule);document.fonts?.ready.then(schedule);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
