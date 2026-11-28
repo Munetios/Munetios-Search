@@ -31622,5 +31622,72 @@ if (isAmerica250Date && logo) {
 })();
 
     </script>
-  </body>
+  
+<!-- Christmas 2026 seasonal homepage -->
+<style id="christmas2026-style">
+html.christmas-2026 body {
+  background: radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.17),transparent 48%),linear-gradient(135deg,#290810,#790f27 40%,#34202c 65%,#103e32) !important;
+  background-size: 160% 160% !important;
+  animation: christmas2026Gradient 16s ease-in-out infinite !important;
+}
+html.christmas-2026[data-theme="light-mode"] body {
+  background: linear-gradient(135deg,#fff6f7,#f5cbd1 45%,#fff 70%,#d5eee1) !important;
+  background-size:160% 160% !important;
+}
+@keyframes christmas2026Gradient {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+html.christmas-2026 #canChangeLogoinDoodles {cursor:pointer}
+html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #fff;outline-offset:5px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html.christmas-2026 body{animation:none !important}}
+</style>
+<script id="christmas2026-script">
+(() => {
+  const root=document.documentElement;
+  const bannerPath="/christmas-logo.svg", iconPath="/christmas-logo-icon.svg";
+  const states=new Map();
+  let active=false, timer;
+  const inSeason=d=>d>=new Date(2026,10,28)&&d<new Date(2027,0,1);
+  function openGame(e){
+    if(!active)return;
+    if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+    e.preventDefault();e.stopImmediatePropagation();
+    location.href="/christmas.html";
+  }
+  function decorate(){
+    if(!active)return;
+    const nodes=document.querySelectorAll('#canChangeLogoinDoodles,img[src*="munetios-logo.png"],img[src*="munetios-logo-icon.png"],link[rel~="icon"],link[rel="apple-touch-icon"]');
+    nodes.forEach(el=>{
+      if(states.has(el))return;
+      const link=el.tagName==="LINK", attr=link?"href":"src";
+      const original=el.getAttribute(attr);
+      if(link&&!/munetios-logo-icon\.png(?:[?#]|$)/.test(original||""))return;
+      const main=el.id==="canChangeLogoinDoodles";
+      const banner=main||/munetios-logo\.png(?:[?#]|$)/.test(original||"");
+      const saved={attr,original,role:el.getAttribute("role"),tab:el.getAttribute("tabindex"),label:el.getAttribute("aria-label"),alt:el.getAttribute("alt"),type:el.getAttribute("type"),main,link,banner};
+      states.set(el,saved);
+      el.setAttribute(attr,banner?bannerPath:iconPath);
+      if(link&&el.hasAttribute("type"))el.setAttribute("type","image/svg+xml");
+      if(main){el.setAttribute("alt","Munetios Christmas");el.setAttribute("aria-label","Play MunetGame Christmas");el.setAttribute("role","button");el.tabIndex=0;el.addEventListener("click",openGame,true);el.addEventListener("keydown",openGame,true);}
+    });
+  }
+  function restore(){
+    states.forEach((s,el)=>{
+      const original=s.main&&/blackfriday|thanksgiving/i.test(s.original||"")?"munetios-logo.png":s.original;
+      if(original===null)el.removeAttribute(s.attr);else el.setAttribute(s.attr,original);
+      if(s.main){el.removeEventListener("click",openGame,true);el.removeEventListener("keydown",openGame,true);}
+      for(const [k,v] of [["role",s.role],["tabindex",s.tab],["aria-label",s.label],["alt",s.alt],["type",s.type]]){if(v===null)el.removeAttribute(k);else el.setAttribute(k,v);}
+    });states.clear();
+  }
+  const observer=new MutationObserver(()=>{if(active)decorate();});
+  function refresh(){
+    clearTimeout(timer);
+    const now=new Date(),next=inSeason(now);
+    if(next!==active){active=next;root.classList.toggle("christmas-2026",active);if(active){decorate();observer.observe(root,{childList:true,subtree:true});}else{observer.disconnect();restore();}}
+    if(active)decorate();
+    timer=setTimeout(refresh,Math.max(100,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+100));
+  }
+  function init(){refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});window.addEventListener("focus",refresh);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>queueMicrotask(init),{once:true});else init();
+})();
+</script>
+</body>
 </html>
