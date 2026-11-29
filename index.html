@@ -960,10 +960,10 @@
       }
       .apps-wrapper {
         position: absolute;
-        width: 500px;
-        height: 900px;
+        width: min(500px, calc(100% - 16px));
+        height: min(900px, calc(100dvh - 28px));
         top: 20px;
-        right: 2px;
+        inset-inline-end: 8px;
         display: none;
         align-items: center;
         justify-content: center;
@@ -974,8 +974,8 @@
       }
       .apps-container {
         position: relative;
-        width: 90%;
-        height: 90%;
+        width: 100%;
+        height: 100%;
         background: linear-gradient(
           135deg,
           rgba(85, 12, 202, 0.3),

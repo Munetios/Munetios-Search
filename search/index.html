@@ -55,7 +55,7 @@
     font-src 'self' https: data:;
 
     frame-src
-      https://www.munetios.com;
+      'self' https://www.munetios.com;
 
     worker-src 'self' blob:;
 
@@ -8726,11 +8726,11 @@
           modal.style.justifyContent = "center";
           modal.style.zIndex = "10020";
           modal.innerHTML = `
-                <div style="background:#fff;padding:0;border-radius:18px;box-shadow:0 4px 32px #0002;position:relative;max-width:95vw;max-height:90vh;overflow:hidden;">
+                <div style="padding-block-start:48px;border-radius:18px;box-shadow:0 4px 32px #0002;position:relative;overflow:hidden;">
                     <button id="appsModalClose" style="position:absolute;top:10px;right:10px;z-index:2;background:#a259f7;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:1.3em;cursor:pointer;display:flex;align-items:center;justify-content:center;">
                         &times;
                     </button>
-                    <iframe src="https://www.munetios.com/apps" style="width:80vw;height:80vh;min-width:320px;min-height:320px;border:none;display:block;background:#fff;border-radius:18px;"></iframe>
+                    <iframe src="/apps/" title="Munetios Apps" style="width:min(95vw,36rem);height:min(76dvh,740px);border:0;display:block;"></iframe>
                 </div>
             `;
           document.body.appendChild(modal);

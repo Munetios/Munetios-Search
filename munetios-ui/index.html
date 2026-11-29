@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Munetios UI v4 App Launcher</title>
+    <link rel="stylesheet" href="https://api.munetios.com/beautiful-css/beautiful.css" />
+    <link rel="stylesheet" href="/munetios-ui/munetios-ui-v4.css?v=launcher-v4" />
+    <script src="/munetios-ui/munetios-ui-v4.js"></script>
+    <script src="/apps/launcher-i18n.js" defer></script>
+    <script src="/apps/launcher.js" defer></script>
+  </head>
+  <body class="mu-root">
+    <main class="mu-app-launcher" data-app-preview aria-labelledby="launcherTitle">
+      <header class="mu-app-launcher-header">
+        <div class="mu-topbar mu-app-launcher-topbar">
+          <div class="mu-app-launcher-heading mu-glass liquid-glass">
+            <span class="mu-icon" aria-hidden="true">apps</span>
+            <h1 id="launcherTitle">Munetios Apps</h1>
+          </div>
+        </div>
+        <label class="mu-search mu-glass liquid-glass mu-app-launcher-search">
+          <span class="mu-icon" aria-hidden="true">search</span>
+          <span class="mu-visually-hidden" id="searchLabel">Search apps</span>
+          <input type="search" id="searchApps" placeholder="Search apps" autocomplete="off" spellcheck="false" />
+        </label>
+      </header>
+      <ul class="mu-app-launcher-grid" data-app-grid aria-label="Apps">
+        <li data-app="mail" data-keywords="Email" draggable="true">
+          <a class="mu-app-launcher-tile mu-glass liquid-glass" href="https://mail.munetios.com/" target="_top" draggable="false">
+            <img class="mu-app-launcher-icon" src="/apps/icons/mail.png" width="52" height="52" alt="" draggable="false" />
+            <span data-label>Munetios Mail</span>
+          </a>
+        </li>
+        <li data-app="sheets" data-keywords="Spreadsheet Excel CSV" draggable="true">
+          <a class="mu-app-launcher-tile mu-glass liquid-glass" href="https://write.munetios.com/#/sheets/create?name=Untitled%20Spreadsheet&amp;csv=" target="_top" draggable="false">
+            <img class="mu-app-launcher-icon" src="/apps/icons/sheets.png" width="52" height="52" alt="" draggable="false" />
+            <span data-label>Sheets</span>
+          </a>
+        </li>
+        <li data-app="photos" draggable="true">
+          <a class="mu-app-launcher-tile mu-glass liquid-glass" href="https://photos.munetios.com/" target="_top" draggable="false">
+            <img class="mu-app-launcher-icon" src="/apps/icons/photos.png" width="52" height="52" alt="" draggable="false" />
+            <span data-label>Photos</span>
+          </a>
+        </li>
+      </ul>
+      <p class="mu-app-launcher-empty mu-muted" id="launcherEmpty" role="status" hidden>No apps found.</p>
+    </main>
+  </body>
+</html>
