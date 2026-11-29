@@ -55,7 +55,7 @@ window.matchMedia('(min-width: 900px)').addEventListener('change', () => setMenu
 const mailTranslations = {
   es: {
     mailTitle: 'Conoce Munetios Mail',
-    mailDescription: 'Obtén una dirección @munetios.com, un buzón de 20 GB y herramientas para escribir y organizar correos.',
+    mailDescription: 'Obtén una dirección @munetios.com, un buzón de 50 GB y herramientas para escribir y organizar correos.',
     mailCompose: 'Escribe en texto enriquecido o HTML, o usa el editor visual de correos.',
     mailOrganize: 'Organiza los mensajes con carpetas, etiquetas y reglas.',
     mailPrivacy: 'Las imágenes externas se bloquean de forma predeterminada para reducir el rastreo.',
@@ -63,7 +63,7 @@ const mailTranslations = {
   },
   fr: {
     mailTitle: 'Découvrez Munetios Mail',
-    mailDescription: 'Obtenez une adresse @munetios.com, une boîte de 20 Go et des outils pour rédiger et organiser vos e-mails.',
+    mailDescription: 'Obtenez une adresse @munetios.com, une boîte de 50 Go et des outils pour rédiger et organiser vos e-mails.',
     mailCompose: 'Rédigez en texte enrichi ou en HTML, ou utilisez l’éditeur visuel.',
     mailOrganize: 'Organisez vos messages avec des dossiers, des libellés et des règles.',
     mailPrivacy: 'Les images distantes sont bloquées par défaut pour limiter le suivi.',
@@ -71,7 +71,7 @@ const mailTranslations = {
   },
   de: {
     mailTitle: 'Lerne Munetios Mail kennen',
-    mailDescription: 'Hol dir eine @munetios.com-Adresse, ein Postfach mit 20 GB und Werkzeuge zum Schreiben und Organisieren von E-Mails.',
+    mailDescription: 'Hol dir eine @munetios.com-Adresse, ein Postfach mit 50 GB und Werkzeuge zum Schreiben und Organisieren von E-Mails.',
     mailCompose: 'Schreibe im Rich-Text- oder HTML-Format oder nutze den visuellen E-Mail-Editor.',
     mailOrganize: 'Ordne Nachrichten mit Ordnern, Labels und Regeln.',
     mailPrivacy: 'Externe Bilder werden standardmäßig blockiert, um Tracking zu begrenzen.',
@@ -79,7 +79,7 @@ const mailTranslations = {
   },
   pt: {
     mailTitle: 'Conheça o Munetios Mail',
-    mailDescription: 'Tenha um endereço @munetios.com, uma caixa de 20 GB e ferramentas para escrever e organizar e-mails.',
+    mailDescription: 'Tenha um endereço @munetios.com, uma caixa de 50 GB e ferramentas para escrever e organizar e-mails.',
     mailCompose: 'Escreva em texto formatado ou HTML, ou use o editor visual de e-mails.',
     mailOrganize: 'Organize as mensagens com pastas, marcadores e regras.',
     mailPrivacy: 'As imagens externas são bloqueadas por padrão para limitar o rastreamento.',
