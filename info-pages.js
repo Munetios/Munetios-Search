@@ -52,7 +52,7 @@ document.addEventListener('keydown', (event) => {
 });
 window.matchMedia('(min-width: 900px)').addEventListener('change', () => setMenuOpen(false));
 
-const mailTranslations = {
+const infoTranslations = {
   es: {
     mailTitle: 'Conoce Munetios Mail',
     mailDescription: 'Obtén una dirección @munetios.com, un buzón de 50 GB y herramientas para escribir y organizar correos.',
@@ -60,6 +60,8 @@ const mailTranslations = {
     mailOrganize: 'Organiza los mensajes con carpetas, etiquetas y reglas.',
     mailPrivacy: 'Las imágenes externas se bloquean de forma predeterminada para reducir el rastreo.',
     openMail: 'Abrir correo',
+    driveDescription: 'Guarda, organiza y comparte archivos con 50 GB de almacenamiento en la nube al iniciar sesión.',
+    openDrive: 'Abrir Drive',
   },
   fr: {
     mailTitle: 'Découvrez Munetios Mail',
@@ -68,6 +70,8 @@ const mailTranslations = {
     mailOrganize: 'Organisez vos messages avec des dossiers, des libellés et des règles.',
     mailPrivacy: 'Les images distantes sont bloquées par défaut pour limiter le suivi.',
     openMail: 'Ouvrir la messagerie',
+    driveDescription: 'Stockez, organisez et partagez vos fichiers avec 50 Go de stockage dans le cloud lorsque vous êtes connecté.',
+    openDrive: 'Ouvrir Drive',
   },
   de: {
     mailTitle: 'Lerne Munetios Mail kennen',
@@ -76,6 +80,8 @@ const mailTranslations = {
     mailOrganize: 'Ordne Nachrichten mit Ordnern, Labels und Regeln.',
     mailPrivacy: 'Externe Bilder werden standardmäßig blockiert, um Tracking zu begrenzen.',
     openMail: 'Postfach öffnen',
+    driveDescription: 'Speichere, organisiere und teile Dateien. Nach der Anmeldung stehen dir 50 GB Cloudspeicher zur Verfügung.',
+    openDrive: 'Drive öffnen',
   },
   pt: {
     mailTitle: 'Conheça o Munetios Mail',
@@ -84,18 +90,20 @@ const mailTranslations = {
     mailOrganize: 'Organize as mensagens com pastas, marcadores e regras.',
     mailPrivacy: 'As imagens externas são bloqueadas por padrão para limitar o rastreamento.',
     openMail: 'Abrir e-mail',
+    driveDescription: 'Armazene, organize e compartilhe arquivos com 50 GB de armazenamento na nuvem ao acessar sua conta.',
+    openDrive: 'Abrir Drive',
   },
 };
 
-let mailLanguage = 'en';
+let infoLanguage = 'en';
 try {
-  mailLanguage = localStorage.getItem('munetiosLanguage') || 'en';
+  infoLanguage = (localStorage.getItem('munetiosLanguage') || 'en').toLowerCase().split(/[-_]/)[0];
 } catch {}
 
-if (Object.hasOwn(mailTranslations, mailLanguage)) {
-  const translations = mailTranslations[mailLanguage];
+if (Object.hasOwn(infoTranslations, infoLanguage)) {
+  const translations = infoTranslations[infoLanguage];
   document.querySelectorAll('[data-info-i18n]').forEach((element) => {
     element.textContent = translations[element.dataset.infoI18n];
-    element.lang = mailLanguage;
+    element.lang = infoLanguage;
   });
 }
