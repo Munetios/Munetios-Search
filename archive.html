@@ -1630,19 +1630,8 @@
       function getFavicon(url) {
         try {
           const u = new URL(url);
-          // Special case for Instagram
-          if (u.hostname.includes("instagram.com")) {
-            return "https://www.google.com/s2/favicons?sz=64&domain=instagram.com";
-          }
-          // Special case for Discord
-          if (
-            u.hostname === "discord.com" ||
-            u.hostname.endsWith(".discord.com")
-          ) {
-            return "https://www.google.com/s2/favicons?sz=64&domain=discord.com";
-          }
-          // Use Google favicon service for all other domains
-          return `https://www.google.com/s2/favicons?sz=64&domain=${u.hostname}`;
+          // Use Munetios Favicons Service for website shortcuts.
+          return `https://beta.munetios.com/api/favicon?domain=${encodeURIComponent(u.hostname)}`;
         } catch {
           return "favicon-32x32.png";
         }
