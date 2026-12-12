@@ -15,7 +15,7 @@
 
     * {
       box-sizing: border-box;
-      font-family: 'Google Sans Flex', sans-serif;
+      font-family: 'Munetios UI v4 Font', sans-serif;
       font-variation-settings:
           "slnt" 0,
           "wdth" 100,
@@ -251,6 +251,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="games-ui-v4.css">
 </head>
 <body>
   <div class="game-shell">
@@ -909,7 +910,7 @@
         // Label
         ctx.save();
         ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = "10px Lexend, system-ui";
+        ctx.font = "10px 'Munetios UI v4 Font', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("You", player.x, player.y - player.radius - 8);
         ctx.restore();
@@ -955,7 +956,7 @@
         // Label
         ctx.save();
         ctx.fillStyle = "rgba(255, 222, 180, 0.9)";
-        ctx.font = "10px Lexend, system-ui";
+        ctx.font = "10px 'Munetios UI v4 Font', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("Enemy", t.x, t.y - t.radius - 8);
         ctx.restore();

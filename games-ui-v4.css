@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Munetios UI v4 Font";
+  src: url("https://api.munetios.com/fonts/google-sans-flex/munetios-ui-v4-font.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body, button, input, select, textarea, kbd {
+  font-family: "Munetios UI v4 Font", system-ui, sans-serif;
+}
