@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (() => {
+        const url = new URL(location.href)
+        const version = url.searchParams.get("v")
+        if (location.hostname === "archive.munetios.com" ||
+            !/^(?:\d{4}-\d{2}-\d{2}|[a-f0-9]{7,40})$/i.test(version || "")) return
+        url.searchParams.delete("v")
+        location.replace("https://archive.munetios.com/munetios-search/v/" +
+          version + "/" + url.search + url.hash)
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title translate="no">Munetios</title>
 
