@@ -1,4 +1,4 @@
-const CACHE_NAME = 'munetios-cache-v7';
+const CACHE_NAME = 'munetios-cache-v8';
 const URLS_TO_CACHE = [
   '/',
   '/#/',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', event => {
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then(resp => {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
