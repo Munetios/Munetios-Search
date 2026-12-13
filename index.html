@@ -19,7 +19,7 @@
     
     <link
       rel="stylesheet"
-      href="https://api.munetios.com/beautiful-css/beautiful.css"
+      href="https://api.munetios.com/beautiful-css/beautiful.css?v=20261213-2"
     />
 <meta name="description" content="Munetios Search is a privacy-focused search engine with maps and more." />
     
@@ -75,7 +75,7 @@
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker
-            .register("/sw.js", { scope: "/" }) // 👈 Must be absolute
+            .register("/sw.js?v=20261213-2", { scope: "/", updateViaCache: "none" }) // 👈 Must be absolute
             .then((reg) => console.log("Munetios SW active:", reg.scope))
             .catch((err) => console.error("SW failed:", err));
         });
@@ -117,7 +117,7 @@
         }
       }
     </script>
-    <script src="/search-font-preferences.js"></script>
+    <script src="/search-font-preferences.js?v=20261213-2"></script>
     <style>
       @font-face {
         font-family: "Google Sans Flex";
@@ -4523,7 +4523,7 @@
       .quiz-storage-note { margin:0; opacity:.7; font-size:13px; }
       @media(max-width:600px){.quiz-hero{align-items:flex-start;flex-direction:column}.quiz-primary{width:100%}}
     </style>
-    <script src="https://www.munetios.com/munetios-pronounce.js"></script>
+    <script src="https://www.munetios.com/munetios-pronounce.js?v=20261213-2"></script>
     <style>
 @keyframes halloweenGradientFlow {
   0% { background-position: 0% 50%; }
@@ -31055,7 +31055,7 @@ if (isAmerica250Date && logo) {
           window.protectMunetiosBrand = protectMunetiosBrand;
         })();
       </script>
-      <script src="tone.js"></script>
+      <script src="tone.js?v=20261213-2"></script>
       <style id="munetios-inline-enhancements">
         :root{--orchid:#a96cff}.settings-modal-content{border:1px solid rgba(211,160,255,.32);box-shadow:0 28px 90px rgba(10,0,28,.58),inset 0 1px rgba(255,255,255,.2)}.settings-sidebar{background:linear-gradient(180deg,rgba(83,28,140,.23),rgba(12,4,28,.12))}.voice-settings-group{display:grid;gap:12px}.voice-speed-setting{display:grid!important;gap:11px}.voice-speed-setting label{width:100%;display:flex;justify-content:space-between}.voice-speed-setting output{color:var(--orchid)}.voice-speed-setting input{accent-color:var(--orchid);width:min(340px,100%)}.shortcuts-preset-panel{grid-column:1/-1;padding:16px;border:1px solid rgba(207,159,255,.24);border-radius:18px;background:rgba(77,27,128,.16)}.shortcuts-preset-panel h3{margin:0 0 5px;font-size:15px}.shortcuts-preset-panel p{margin:0 0 12px;color:rgba(255,255,255,.65);font-size:13px}.shortcut-presets{display:flex;gap:8px;flex-wrap:wrap}.shortcut-preset{border:1px solid rgba(211,160,255,.3);background:rgba(255,255,255,.08);color:inherit;padding:8px 12px;border-radius:999px;cursor:pointer;font:inherit}.shortcut-preset:hover{background:rgba(169,108,255,.28)}.video-feed{width:min(1140px,100%);margin:26px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}.video-card{color:inherit;text-align:left;cursor:pointer;overflow:hidden;padding:0;border-radius:20px;border:1px solid rgba(212,166,255,.24);background:rgba(30,8,56,.48);transition:transform .18s,border-color .18s}.video-card:hover{transform:translateY(-3px);border-color:rgba(220,188,255,.65)}.video-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#160926}.video-card-copy{padding:13px}.video-card-title{font-weight:700;line-height:1.25}.video-card-desc{color:rgba(255,255,255,.65);font-size:13px;margin-top:7px;line-height:1.35}.video-player-dialog{position:fixed;inset:0;z-index:10000000;background:rgba(4,1,12,.75);display:grid;place-items:center;padding:18px}.video-player-panel{width:min(900px,100%);max-height:94vh;overflow:auto;padding:18px;border-radius:24px;background:linear-gradient(135deg,rgba(83,26,136,.8),rgba(15,5,31,.92));border:1px solid rgba(225,195,255,.42)}.video-player-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#09020f}.video-player-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.video-player-actions a,.video-player-actions div{display:inline-flex;align-items:center;text-decoration:none;color:#fff;cursor:pointer;border:1px solid rgba(230,205,255,.45);background:rgba(255,255,255,.1);border-radius:12px;padding:10px 13px}.video-miniplayer{position:fixed;right:20px;bottom:20px;z-index:409483489230385792347849213749;width:min(360px,calc(100vw - 34px));aspect-ratio:16/9;resize:both;overflow:hidden;min-width:230px;min-height:150px;border-radius:16px;border:1px solid rgba(229,199,255,.62);box-shadow:0 18px 58px rgba(0,0,0,.62);background:#0d0519}.video-miniplayer iframe{border:0;width:100%;height:100%}.search-bar{border-color:rgba(210,169,255,.42);box-shadow:0 16px 55px rgba(20,0,50,.25),inset 0 1px rgba(255,255,255,.2)}.search-bar #micBtn,.search-bar #keyboardBtn{border-radius:12px;padding:7px}.virtual-keyboard{border:1px solid rgba(216,171,255,.48)!important;box-shadow:0 22px 72px rgba(8,0,26,.55),inset 0 1px rgba(255,255,255,.2)!important}@media(max-width:640px){.video-feed{grid-template-columns:1fr;padding:0 14px}.video-player-dialog{padding:10px}.video-player-panel{padding:12px;border-radius:18px}}
       </style>
