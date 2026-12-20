@@ -7,6 +7,7 @@ window.MunetiosLauncherTranslations = {
     "calendar": "Calendar",
     "photos": "Photos",
     "drive": "Munetios Drive",
+    "supervidplayer": "SuperVidPlayer",
     "maps": "Maps",
     "meals": "Meals",
     "search": "Search",
