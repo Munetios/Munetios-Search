@@ -46,6 +46,7 @@
     --mu-backdrop-filter: blur(2px) saturate(160%) brightness(0.88);
 
     --mu-fs-body: 18px;
+    --mu-fs-control: 18px;
     --mu-fs-label: 20px;
     --mu-fs-title: 22px;
     --mu-fs-section: 28px;
@@ -286,7 +287,7 @@
     border: 1px solid var(--mu-border);
     background: var(--mu-field);
     color: var(--mu-text);
-    font-size: var(--mu-fs-body);
+    font-size: var(--mu-fs-control);
     outline: none;
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
@@ -310,7 +311,7 @@
 }
 .mu-search:focus-within { border-color: var(--mu-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mu-accent) 25%, transparent); }
 .mu-search .mu-icon, .mu-search icon { color: var(--mu-icon); font-size: 22px; }
-.mu-search input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0; border: 0; outline: none; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-body); }
+.mu-search input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0; border: 0; outline: none; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-control); }
 
 /* Custom select (munetios-ui-v4.js upgrades <select class="mu-select">) */
 select.mu-select-native {
@@ -321,11 +322,11 @@ select.mu-select-native {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
     width: 100%; min-height: 50px; padding: 0 14px 0 18px;
     border-radius: var(--mu-radius-pill); border: 1px solid var(--mu-border);
-    background: var(--mu-field); color: var(--mu-text); font-size: var(--mu-fs-body); text-align: left; cursor: pointer;
+    background: var(--mu-field); color: var(--mu-text); font-size: var(--mu-fs-control); text-align: left; cursor: pointer;
 }
 .mu-select-button:hover { background: var(--mu-field-hover); border-color: color-mix(in srgb, var(--mu-accent) 45%, var(--mu-border)); }
 .mu-select-button.is-open { border-color: var(--mu-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mu-accent) 25%, transparent); }
-.mu-select-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-select-label { font-size: var(--mu-fs-control); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mu-select-button .mu-icon { transition: transform 0.16s ease; color: var(--mu-icon); }
 .mu-select-button.is-open .mu-icon { transform: rotate(180deg); }
 
@@ -771,7 +772,7 @@ munetios-youtube-player { display: block; width: 100%; max-width: 100%; }
 
 /* Number stepper */
 .mu-stepper { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--mu-radius-pill); border: 1px solid var(--mu-border); background: var(--mu-field); }
-.mu-stepper input { width: 4ch; height: 40px; border: 0; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-body); text-align: center; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.mu-stepper input { width: 4ch; height: 40px; border: 0; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-control); text-align: center; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
 .mu-stepper input::-webkit-outer-spin-button, .mu-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .mu-stepper .mu-icon-btn { width: 40px; height: 40px; }
 
@@ -981,7 +982,7 @@ munetios-youtube-player { display: block; width: 100%; max-width: 100%; }
 
 /* Copy field */
 .mu-copy-field { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 18px; border-radius: var(--mu-radius-pill); border: 1px solid var(--mu-border); background: var(--mu-field); }
-.mu-copy-field input { flex: 1 1 auto; min-width: 0; height: 42px; border: 0; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-body); outline: none; font-family: 'Google Sans Code', monospace; }
+.mu-copy-field input { flex: 1 1 auto; min-width: 0; height: 42px; border: 0; background: transparent; color: var(--mu-text); font-size: var(--mu-fs-control); outline: none; font-family: 'Google Sans Code', monospace; }
 .mu-copy-field .mu-btn { min-height: 42px; }
 
 /* Task item */
