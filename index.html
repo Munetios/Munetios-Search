@@ -4776,6 +4776,7 @@ html.halloween-season .topbar-right {
               autocomplete="off"
             />
             <select id="videoSearchEngine" class="liquid-glass" aria-label="Video search engine">
+              <option value="supervidplayer" selected>SuperVidPlayer</option>
               <option value="youtube">YouTube</option>
               <option value="vimeo">Vimeo</option>
             </select>
@@ -31193,6 +31194,7 @@ if (isAmerica250Date && logo) {
         const engine = document.getElementById("videoSearchEngine");
         if (!input || !engine) return;
         const engines = {
+          supervidplayer: query => "https://supervidplayer.net/supervidplayer/search?q=" + encodeURIComponent(query),
           youtube: query => "https://www.youtube.com/results?search_query=" + encodeURIComponent(query),
           vimeo: query => "https://vimeo.com/search?q=" + encodeURIComponent(query)
         };
