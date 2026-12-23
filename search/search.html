@@ -220,16 +220,6 @@
        * Supported external search engines.
        */
       const engines = {
-        supervidplayer: {
-          name: "SuperVidPlayer",
-          buildURL(query) {
-            return (
-              "https://supervidplayer.net/supervidplayer/search?q=" +
-              encodeURIComponent(query)
-            );
-          }
-        },
-
         google: {
           name: "Google",
           buildURL(query) {
@@ -298,7 +288,7 @@
          * Startpage: Munetios
          */
         const match = query.match(
-          /^\s*(supervidplayer|google|bing|duckduckgo|ddg|startpage)\s*:\s*(.+?)\s*$/i
+          /^\s*(google|bing|duckduckgo|ddg|startpage)\s*:\s*(.+?)\s*$/i
         );
 
         if (!match) {
@@ -343,13 +333,27 @@
       }
 
       /*
-       * Otherwise search SuperVidPlayer by default.
-       * Encode the query to safely preserve spaces and special characters.
+       * Otherwise use Munetios Search.
+       *
+       * Required format:
+       *
+       * /search?q={query}#/all?q={query}
        */
-      setDestination("SuperVidPlayer");
+      setDestination(
+        "Munetios Search"
+      );
+
+      const encodedQuery =
+        encodeURIComponent(query);
+
+      const munetiosURL =
+        "/search?q=" +
+        encodedQuery +
+        "#/all?q=" +
+        encodedQuery;
 
       window.location.replace(
-        engines.supervidplayer.buildURL(query)
+        munetiosURL
       );
     })();
   </script>
