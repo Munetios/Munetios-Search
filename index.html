@@ -31622,6 +31622,31 @@ html.christmas-2026[data-theme="light-mode"] body {
   background-size:160% 160% !important;
 }
 @keyframes christmas2026Gradient {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.christmas-game-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(980px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  background: rgba(41, 8, 34, 0.78);
+  color: #fff;
+  backdrop-filter: blur(2px) saturate(180%);
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  font-family: "Munetios UI v4 Font", sans-serif;
+}
+.christmas-game-dialog::backdrop { background: rgba(15, 5, 24, .65); }
+.christmas-game-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.christmas-game-header h2 { font-size: 22px; font-weight: 300; margin: 0; }
+.christmas-game-close { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: inherit; font: inherit; font-size: 18px; cursor: pointer; }
+.christmas-game-close:hover { background: rgba(255,255,255,.2); }
+.christmas-game-close icon { font-size: 24px; }
+.christmas-game-frame { display: block; width: 100%; height: min(740px, calc(100dvh - 122px)); border: 0; border-radius: 16px; background: #270e33; }
 html.christmas-2026 #canChangeLogoinDoodles {cursor:pointer}
 html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #fff;outline-offset:5px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){html.christmas-2026 body{animation:none !important}}
@@ -31636,11 +31661,56 @@ html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #ff
   const states=new Map();
   let active=false, timer;
   const inSeason=d=>d>=new Date(2026,10,28)&&d<new Date(2027,0,1);
+  let gameDialog, gameFrame, previousFocus;
   function openGame(e){
     if(!active)return;
     if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
-    e.preventDefault();e.stopImmediatePropagation();
-    location.href="/christmas.html";
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if(e.type==="keydown"&&e.key===" ")e.stopPropagation();
+    previousFocus=e.currentTarget;
+    if(!gameDialog){
+      gameDialog=document.createElement("dialog");
+      gameDialog.className="christmas-game-dialog liquid-glass";
+      gameDialog.setAttribute("aria-labelledby","christmasGameTitle");
+      const header=document.createElement("div");
+      header.className="christmas-game-header";
+      const title=document.createElement("h2");
+      title.id="christmasGameTitle";
+      title.textContent="Munetios Christmas";
+      const close=document.createElement("button");
+      close.type="button";
+      close.className="christmas-game-close";
+      close.setAttribute("aria-label","Close Christmas game");
+      const closeIcon=document.createElement("icon");
+      closeIcon.setAttribute("aria-hidden","true");
+      closeIcon.textContent="close";
+      const closeText=document.createElement("span");
+      closeText.textContent="Close";
+      close.append(closeIcon,closeText);
+      close.addEventListener("click",()=>gameDialog.close());
+      gameFrame=document.createElement("iframe");
+      gameFrame.className="christmas-game-frame";
+      gameFrame.title="Munetios Christmas game";
+      gameFrame.referrerPolicy="no-referrer";
+      gameFrame.allow="fullscreen";
+      header.append(title,close);
+      gameDialog.append(header,gameFrame);
+      document.body.append(gameDialog);
+      gameDialog.addEventListener("click",event=>{
+        if(event.target!==gameDialog)return;
+        const rect=gameDialog.getBoundingClientRect();
+        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)gameDialog.close();
+      });
+      gameDialog.addEventListener("close",()=>{
+        gameFrame.removeAttribute("src");
+        previousFocus?.focus();
+      });
+    }
+    if(!gameDialog.open){
+      gameFrame.src="/christmas.html";
+      gameDialog.showModal();
+    }
   }
   function decorate(){
     if(!active)return;
