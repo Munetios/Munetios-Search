@@ -31630,6 +31630,9 @@ html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #ff
 (() => {
   const root=document.documentElement;
   const bannerPath="/christmas-logo.svg", iconPath="/christmas-logo-icon.svg";
+  // Use the 2026 Christmas doodle on December 23–25, in the visitor’s local time.
+  const christmasDoodlePath="/christmas2026.png";
+  const isChristmasDoodleDate=d=>d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=23&&d.getDate()<=25;
   const states=new Map();
   let active=false, timer;
   const inSeason=d=>d>=new Date(2026,10,28)&&d<new Date(2027,0,1);
@@ -31651,7 +31654,7 @@ html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #ff
       const banner=main||/munetios-logo\.png(?:[?#]|$)/.test(original||"");
       const saved={attr,original,role:el.getAttribute("role"),tab:el.getAttribute("tabindex"),label:el.getAttribute("aria-label"),alt:el.getAttribute("alt"),type:el.getAttribute("type"),main,link,banner};
       states.set(el,saved);
-      el.setAttribute(attr,banner?bannerPath:iconPath);
+      el.setAttribute(attr,main&&isChristmasDoodleDate(new Date())?christmasDoodlePath:(banner?bannerPath:iconPath));
       if(link&&el.hasAttribute("type"))el.setAttribute("type","image/svg+xml");
       if(main){el.setAttribute("alt","Munetios Christmas");el.setAttribute("aria-label","Play MunetGame Christmas");el.setAttribute("role","button");el.tabIndex=0;el.addEventListener("click",openGame,true);el.addEventListener("keydown",openGame,true);}
     });
@@ -31669,7 +31672,12 @@ html.christmas-2026 #canChangeLogoinDoodles:focus-visible {outline:2px solid #ff
     clearTimeout(timer);
     const now=new Date(),next=inSeason(now);
     if(next!==active){active=next;root.classList.toggle("christmas-2026",active);if(active){decorate();observer.observe(root,{childList:true,subtree:true});}else{observer.disconnect();restore();}}
-    if(active)decorate();
+    if(active){
+      decorate();
+      // Re-evaluate the doodle at midnight without changing the Christmas background or snow.
+      const logo=document.getElementById("canChangeLogoinDoodles");
+      if(logo&&states.has(logo))logo.setAttribute("src",isChristmasDoodleDate(now)?christmasDoodlePath:bannerPath);
+    }
     timer=setTimeout(refresh,Math.max(100,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+100));
   }
   function init(){refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});window.addEventListener("focus",refresh);}
