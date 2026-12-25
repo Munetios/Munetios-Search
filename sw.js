@@ -1,10 +1,9 @@
-const CACHE_NAME = 'munetios-cache-v8';
+const CACHE_NAME = 'munetios-cache-v9';
 const URLS_TO_CACHE = [
   '/',
   '/#/',
   '/index.html',
   '/search-font-preferences.js',
-  '/search/search.html',
   '/munetios-logo-icon.png',
   '/munetios-logo.png',
   '/site.webmanifest',
@@ -34,6 +33,10 @@ self.addEventListener('activate', event => {
 // Fetch: Network-first for navigation, cache-first for static assets
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+
+  // Munetios Search has live results, suggestions, and sign-in, so nothing under /search/ is ever kept or served from this cache.
+  const url = new URL(event.request.url);
+  if (url.origin === self.location.origin && url.pathname.startsWith('/search/')) return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
