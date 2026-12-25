@@ -10,10 +10,22 @@
     <Url
         type="text/html"
         method="GET"
-        template="https://www.munetios.com/search/search.html?q={searchTerms}#/all?q={searchTerms}">
+        template="https://www.munetios.com/search/?q={searchTerms}">
     </Url>
 
+    <!-- Suggestions while typing in the browser's address bar -->
+    <Url
+        type="application/x-suggestions+json"
+        method="GET"
+        rel="suggestions"
+        template="https://www.munetios.com/search/suggest?q={searchTerms}">
+    </Url>
 
+    <Url
+        type="application/opensearchdescription+xml"
+        rel="self"
+        template="https://www.munetios.com/opensearch.xml">
+    </Url>
 
     <Image height="16" width="16" type="image/png">
         https://www.munetios.com/favicon-16x16.png
@@ -27,7 +39,7 @@
         https://www.munetios.com/favicon.ico
     </Image>
 
-    <SearchForm>https://www.munetios.com/search/search.html</SearchForm>
+    <SearchForm>https://www.munetios.com/search/</SearchForm>
 
     <Developer>Munetios</Developer>
     <Attribution>© 2026 Munetios</Attribution>
