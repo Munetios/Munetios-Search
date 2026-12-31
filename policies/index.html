@@ -11,7 +11,7 @@
     />
     <meta
       name="keywords"
-      content="Munetios, Privacy Policy, Terms of Service, Apps, Services, Trust & Safety, Contact"
+      content="Munetios, Privacy Policy, Terms of Service, Media Guidelines, Apps, Services, Trust & Safety, Contact"
     />
     <meta name="author" content="Munetios" />
     <meta name="robots" content="index, follow" />
@@ -100,6 +100,7 @@
           <button type="button" class="mu-nav-item item" id="aboutItem">About Us</button>
           <button type="button" class="mu-nav-item item" id="appsItem">Apps</button>
           <button type="button" class="mu-nav-item item" id="brandingItem">Branding</button>
+          <button type="button" class="mu-nav-item item" id="mediaItem">Media Guidelines</button>
           <button type="button" class="mu-nav-item item" id="contactItem">Contact Us</button>
         </nav>
       </aside>
@@ -116,7 +117,7 @@
           <span>Search Policies</span>
         </button>
       </div>
-      <p>Browse the latest Munetios policy documents, search specific clauses, switch language labels, and export the active page as a PDF.</p>
+      <p>Browse the latest Munetios policy documents, including Media Guidelines, search specific clauses, switch language labels, and export the active page as a PDF.</p>
       <div class="home-grid">
         <section class="feature-card">
           <h3>Quick Access</h3>
@@ -618,6 +619,54 @@
         style="margin-top: 10px; font-size: 14px; color: #bbb"
       ></p>
     </div>
+    <section class="policy-content mu-panel mu-glass liquid-glass" id="media">
+      <h1>Media Guidelines</h1>
+      <div class="policy-meta">
+        <span class="mu-chip pill"><span class="mu-icon" aria-hidden="true">history</span><span>Last updated: December 30, 2026</span></span>
+        <button class="mu-btn pill" type="button" data-download-section="media"><span class="mu-icon" aria-hidden="true">picture_as_pdf</span><span>Download PDF</span></button>
+      </div>
+      <p>These guidelines apply when you publish videos, screenshots, tutorials, livestreams, or other media showing the Munetios website or its apps. They help viewers recognize the real interface and follow instructions that match the product they use.</p>
+
+      <h2>Show the authentic experience</h2>
+      <p>For walkthroughs, demonstrations, reviews, and troubleshooting videos, we recommend recording the actual Munetios interface. Show the current website or app and explain when a tutorial uses an older version, beta build, or a feature available only in certain circumstances.</p>
+      <p>Do not present altered screens, invented controls, simulated errors, or unofficial features as though they are part of the official Munetios experience. Be clear when a recording is a concept, mockup, or artistic interpretation.</p>
+      <hr class="policy-divider" />
+
+      <h2>Not recommended: heavily altered interfaces</h2>
+      <p><strong>Using AI to alter the interface in instructional media is not recommended</strong> when it changes the appearance, location, names, or behavior of visible controls. Likewise, excessive UserCSS, custom themes, browser extensions, or other visual modifications are not recommended when they substantially change the website or app shown in a tutorial.</p>
+      <p>Heavy alterations can confuse viewers, cause them to look for buttons or menus that do not exist on their version, or lead them to follow a different tutorial because your instructions do not match their screen.</p>
+      <p>Light personalization, accessibility settings, zoom, and small cosmetic changes are generally fine. AI-assisted captions, transcription, audio cleanup, and video editing are also fine when they do not misrepresent how Munetios works. If your interface is substantially customized, disclose the changes visibly and explain how to reach the equivalent controls in the standard interface.</p>
+      <p><strong>This is a recommendation, not a blanket prohibition</strong> on using AI, UserCSS, or custom themes. The concern is misleading or difficult-to-follow instructional media, not personal customization itself.</p>
+      <hr class="policy-divider" />
+
+      <h2>Make tutorials easy to follow</h2>
+      <ul>
+        <li>Use clear screen recordings and readable text, and avoid covering important controls with overlays.</li>
+        <li>Identify the product and, when relevant, the app version or recording date.</li>
+        <li>Show steps in the same order that a viewer can perform them on the standard interface.</li>
+        <li>Explain differences between desktop and mobile, settings, account permissions, or updated designs when they affect the steps.</li>
+        <li>Mark beta previews, mockups, experimental settings, and unofficial extensions as such.</li>
+      </ul>
+      <hr class="policy-divider" />
+
+      <h2>Respect privacy and security</h2>
+      <p>Do not expose passwords, authentication codes, recovery information, private messages, personal data, or other people's content without appropriate permission. Blur or remove sensitive information before publishing. Never encourage viewers to disable account protection, bypass access controls, or share credentials to complete a tutorial.</p>
+      <hr class="policy-divider" />
+
+      <h2>Branding and attribution</h2>
+      <p>Use Munetios names and logos accurately and follow the <a href="#branding" data-policy-link>Branding guidelines</a>. Independent creators may make tutorials and reviews, but should not imply that Munetios endorses, sponsors, or officially produced their media unless that is true. Clearly distinguish your own opinions, customizations, and third-party tools from official Munetios features.</p>
+      <hr class="policy-divider" />
+
+      <h2>Accuracy, corrections, and updates</h2>
+      <p>Check instructions against the product before publishing. If a redesign or product update makes a tutorial inaccurate, update the description, add a correction, or publish revised instructions. Do not intentionally mislead viewers about security warnings, account verification, required payments, or supported features.</p>
+      <hr class="policy-divider" />
+
+      <h2>How these guidelines apply</h2>
+      <p>These guidelines provide recommendations for helpful, accurate media about Munetios. An interface that looks different because of UserCSS or AI editing is not automatically a violation. However, deceptive impersonation, unauthorized disclosure of private information, and other conduct that violates the <a href="#terms" data-policy-link>Terms of Service</a> may be addressed under the applicable rules.</p>
+      <h2 class="section-archive-heading">Archived Versions</h2>
+      <p class="section-archive-summary" id="mediaArchiveSummary">Recent archived versions for Media Guidelines from this browser are listed below.</p>
+      <div class="archive-grid" id="mediaArchiveList" data-archive-section="media"></div>
+    </section>
     <div class="policy-content mu-panel mu-glass liquid-glass" id="trust">
       <h1>Trust & Safety</h1>
       <p>
@@ -741,6 +790,7 @@
           { navId: "appsItem", sectionId: "apps" },
           { navId: "gdprItem", sectionId: "gdprPolicy" },
           { navId: "brandingItem", sectionId: "branding" },
+          { navId: "mediaItem", sectionId: "media" },
           { navId: "trust-safety", sectionId: "trust" },
           { navId: "contactItem", sectionId: "contact" }
         ];
