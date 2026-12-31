@@ -149,3 +149,10 @@ body.mu-root {
   body.sidebar-collapsed .policies-shell { grid-template-columns: minmax(0, 1fr); }
   body.sidebar-collapsed .sidebar { display: none; }
 }
+
+/* Accessible separators for Media Guidelines and other policy sections. */
+.policy-content .policy-divider {
+  border: 0;
+  border-block-start: 1px solid var(--mu-divider, rgba(160, 140, 200, 0.28));
+  margin-block: 28px;
+}
